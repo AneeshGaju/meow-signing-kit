@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meow-signing-kit"
+version = "0.1.0"
+description = "Unofficial signing and verification kit for Meow's API: RFC 9421 + ML-DSA-65, registration proofs, Standard Webhooks"
+license = { text = "MIT" }
+authors = [{ name = "Aneesh Gajula" }]
+requires-python = ">=3.12"
+# ML-DSA-65 needs a recent pyca/cryptography; tested with 50.0.1 and 51.0.1.
+dependencies = ["cryptography>=50"]
+
+[project.scripts]
+meow-sign-py = "meow_signing.cli:main"
+
+[tool.setuptools]
+packages = ["meow_signing"]

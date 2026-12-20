@@ -1,0 +1,31 @@
+{
+  "name": "meow-signing-kit",
+  "version": "0.1.0",
+  "description": "Unofficial signing and verification kit for Meow's API: RFC 9421 HTTP Message Signatures with ML-DSA-65, registration proofs, and Standard Webhooks verification, in TypeScript and Python with shared test vectors",
+  "type": "module",
+  "license": "MIT",
+  "author": "Aneesh Gajula",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm run test:ts && npm run test:py",
+    "test:ts": "vitest run",
+    "test:py": "cd python && python3 -m unittest discover -s tests -t . -v",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "vectors": "tsx ts/scripts/gen-vectors.ts",
+    "vectors:check": "tsx ts/scripts/gen-vectors.ts --check",
+    "demo": "tsx ts/scripts/demo.ts",
+    "meow-sign": "tsx ts/src/cli.ts"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "^0.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

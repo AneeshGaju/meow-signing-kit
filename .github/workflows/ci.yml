@@ -1,0 +1,29 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          npm ci
+          python -m pip install -r python/requirements.txt
+      - run: npm run typecheck
+      - name: Vectors are up to date
+        run: npm run vectors:check
+      - name: TypeScript tests (vectors + Python/TS cross-check)
+        run: npm run test:ts
+        env:
+          PYTHON: python
+      - name: Python tests (vectors)
+        run: npm run test:py
+      - name: Demo
+        run: npm run demo
